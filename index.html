@@ -14,6 +14,53 @@
 
 <body>
 
+ <script>
+        
+        const bgImages = [
+            'https://plus.unsplash.com/premium_photo-1661877737564-3dfd7282efcb?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW5mb3JtYXRpb24lMjB0ZWNobm9sb2d5fGVufDB8fDB8fHww',
+            'https://images.unsplash.com/photo-1548092372-0d1bd40894a3?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGluZm9ybWF0aW9uJTIwdGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D',    // Green
+            'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?cs=srgb&dl=pexels-cookiecutter-1148820.jpg&fm=jpg',      // Amber
+            
+        ]; 
+
+        let bgIndex = 0;
+        let slider; 
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            slider = document.getElementById("bgSlider");
+            
+            if (slider) {
+               
+                showBg();
+                
+                setInterval(nextBg, 4000);
+            } else {
+                console.error("Slider element not found.");
+            }
+        });
+        
+      
+        function showBg() {
+            if (slider) {
+                slider.style.backgroundImage = `url('${bgImages[bgIndex]}')`;
+            }
+        }
+
+        function nextBg() {
+            bgIndex = (bgIndex + 1) % bgImages.length;
+            showBg();
+        }
+
+        function prevBg() {
+            bgIndex = (bgIndex - 1 + bgImages.length) % bgImages.length;
+            showBg();
+        }
+    </script>
+
+
+
+
   <!-- ===== HEADER ===== -->
   <header class="container-fluid">
     <div class="top-bar">
@@ -43,19 +90,23 @@
     </nav>
   </header>
   <!--part-2-->
-  <section class="hero-section d-flex align-items-center row">
-    <div class="col-sm-2">
-      <a href="" class="btn btn-primary btn-lg"><i class="fa-solid fa-angle-left"></i></a>
-    </div>
-    <div class="container text-center col-sm-6">
-      <h1 class="fw-bold">TRAINING COMPANY MAKE YOUR DREAM</h1>
-      <p class="lead">WE SERVE EVERY SIZE AND TYPE COMPANY STRATEGIES TO FORTUNE 20</p>
-      <a href="" class="btn btn-primary btn-lg">OUR COMPANY</a>
-    </div>
-    <div class="col-sm-2">
-      <a href="" class="btn btn-primary btn-lg">Next Slide</a>
-    </div>
-  </section>
+  <header id="bgSlider" class="bg-slider">
+       
+        <div class="overlay"></div> 
+        
+        
+        <button class="bg-prev" onclick="prevBg()">&#10094;</button>
+        <button class="bg-next" onclick="nextBg()">&#10095;</button>
+
+        
+        <div class="bg-content">
+            <h1>TRAINING COMPANY MAKE YOUR DREAM</h1>
+            <p>WE SERVE EVERY SIZE AND TYPE COMPANY, FROM STARTUPS TO FORTUNE 20</p>
+            <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105 uppercase">
+                OUR COMPANY
+            </a>
+        </div>
+    </header>
   <!--part-2-->
   <section class="py-5 about-section">
     <div class="container">
@@ -110,8 +161,8 @@
     </div>
 
   </section>
-<!--PRACTICE AREA-->
-  <section class="py-5 text-center bg-light container" >
+  <!--PRACTICE AREA-->
+  <section class="py-5 text-center bg-light container">
     <h2 class="fw-bold">OUR PRACTICE AREAS</h2>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
       magna aliqua</p>
@@ -176,23 +227,23 @@
     <P class="text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit</P>
 
     <div class="row container  ">
-       <div class="col-md-3 text-white"> 
-            <h2>2300</h2>
-            <p>INVESMENT PLANNING</p>
-       </div>
-       <div class="col-md-3 text-white"> 
-            <h2>2300</h2>
-            <p>INVESMENT PLANNING</p>
-       </div>
+      <div class="col-md-3 text-white">
+        <h2>2300</h2>
+        <p>INVESMENT PLANNING</p>
+      </div>
+      <div class="col-md-3 text-white">
+        <h2>2300</h2>
+        <p>INVESMENT PLANNING</p>
+      </div>
 
-       <div class="col-md-3 text-white"> 
-            <h2>2300</h2>
-            <p>INVESMENT PLANNING</p>
-       </div>
-       <div class="col-md-3 text-white"> 
-            <h2>2300</h2>
-            <p>INVESMENT PLANNING</p>
-       </div>
+      <div class="col-md-3 text-white">
+        <h2>2300</h2>
+        <p>INVESMENT PLANNING</p>
+      </div>
+      <div class="col-md-3 text-white">
+        <h2>2300</h2>
+        <p>INVESMENT PLANNING</p>
+      </div>
 
 
     </div>
@@ -200,48 +251,48 @@
 
   </section>
 
- <section class="py-5 text-center">
+  <section class="py-5 text-center">
 
     <div class="container">
-        <h3 class="fw-bold">OUR PORTFOLIO</h3>
-        <p class="text-muted">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua
-        </p>
+      <h3 class="fw-bold">OUR PORTFOLIO</h3>
+      <p class="text-muted">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+        incididunt ut labore et dolore magna aliqua
+      </p>
 
-        <!-- FILTER MENU -->
-        <ul class="portfolio-menu list-inline mt-4">
-            <li class="list-inline-item active" data-filter="all">ALL WORKS</li>
-            <li class="list-inline-item" data-filter="financial">FINANCIAL</li>
-            <li class="list-inline-item" data-filter="marketing">MARKETING</li>
-            <li class="list-inline-item" data-filter="logistics">LOGISTICS</li>
-        </ul>
+      <!-- FILTER MENU -->
+      <ul class="portfolio-menu list-inline mt-4">
+        <li class="list-inline-item active" data-filter="all">ALL WORKS</li>
+        <li class="list-inline-item" data-filter="financial">FINANCIAL</li>
+        <li class="list-inline-item" data-filter="marketing">MARKETING</li>
+        <li class="list-inline-item" data-filter="logistics">LOGISTICS</li>
+      </ul>
     </div>
 
 
     <div class="portfolio-gallery mt-4">
-        <div class="row g-0">
+      <div class="row g-0">
 
-            <!-- Image 1 -->
-            <div class="col-md-3 portfolio-item financial">
-                <img src="image/banar2.jpg" class="img-fluid" alt="">
-            </div>
-
-            <!-- Image 2 -->
-            <div class="col-md-3 portfolio-item marketing">
-                <img src="image/banar3.jpg" class="img-fluid" alt="">
-            </div>
-
-            <!-- Image 3 -->
-            <div class="col-md-3 portfolio-item logistics">
-                <img src="image/banar.jpg" class="img-fluid" alt="">
-            </div>
-
-            <!-- Image 4 -->
-            <div class="col-md-3 portfolio-item financial">
-                <img src="image/img1.png" class="img-fluid" alt="">
-            </div>
-
+        <!-- Image 1 -->
+        <div class="col-md-3 portfolio-item financial">
+          <img src="image/banar2.jpg" class="img-fluid" alt="">
         </div>
+
+        <!-- Image 2 -->
+        <div class="col-md-3 portfolio-item marketing">
+          <img src="image/banar3.jpg" class="img-fluid" alt="">
+        </div>
+
+        <!-- Image 3 -->
+        <div class="col-md-3 portfolio-item logistics">
+          <img src="image/banar.jpg" class="img-fluid" alt="">
+        </div>
+
+        <!-- Image 4 -->
+        <div class="col-md-3 portfolio-item financial">
+          <img src="image/img1.png" class="img-fluid" alt="">
+        </div>
+
+      </div>
     </div>
- </section>
+  </section>
